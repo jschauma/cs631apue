@@ -27,7 +27,7 @@
 
 int
 main(int argc, char **argv) {
-	int c;
+	int c = 0;
 
 	/* cast to void to silence compiler warnings */
 	(void)argc;

@@ -68,7 +68,7 @@ void
 handleConnection(int fd, struct sockaddr_in6 client) {
 	const char *rip;
 	int rval;
-	char claddr[INET6_ADDRSTRLEN];
+	char claddr[INET6_ADDRSTRLEN] = { 0 };
 
 	if ((rip = inet_ntop(PF_INET6, &(client.sin6_addr), claddr, INET6_ADDRSTRLEN)) == NULL) {
 		perror("inet_ntop");
@@ -78,8 +78,7 @@ handleConnection(int fd, struct sockaddr_in6 client) {
 	}
 
 	do {
-		char buf[BUFSIZ];
-		bzero(buf, sizeof(buf));
+		char buf[BUFSIZ] = { 0 };
 		if ((rval = read(fd, buf, BUFSIZ)) < 0) {
 			perror("reading stream message");
 		} else if (rval == 0) {

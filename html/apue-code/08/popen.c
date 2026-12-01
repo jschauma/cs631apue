@@ -35,9 +35,9 @@
 
 int
 main(int argc, char **argv) {
-	FILE *pipe;
-	char line[BUFSIZ], *pager;
-	FILE *fp;
+	FILE *fp, *pipe;
+	char line[BUFSIZ] = { 0 };
+	char *pager;
 
 	if (argc != 2) {
 		(void)fprintf(stderr, "Usage: %s <pathname>\n", argv[0]);

@@ -69,9 +69,7 @@ main() {
 	int sock;
 	socklen_t length;
 	struct sockaddr_in name;
-	char buf[BUFSIZ];
-
-	memset(&name, 0, sizeof(name));
+	char buf[BUFSIZ] = { 0 };
 
 	if ((sock = socket(PF_INET, SOCK_DGRAM, 0)) < 0) {
 		err(EXIT_FAILURE, "opening datagram socket");

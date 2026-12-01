@@ -30,7 +30,7 @@ int main() {
 	int child;
 	int sock;
 	struct sockaddr_un name;
-	char buf[BUFSIZ];
+	char buf[BUFSIZ] = { 0 };
 
 	if ((sock = socket(PF_LOCAL, SOCK_DGRAM, 0)) < 0) {
 		perror("opening datagram socket");

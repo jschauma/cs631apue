@@ -34,8 +34,8 @@
 
 int
 main(int argc, char **argv) {
-	int n;
-	char buf[BUFFSIZE];
+	int n = 0;
+	char buf[BUFFSIZE] = { 0 };
 
 	/* cast to void to silence compiler warnings */
 	(void)argc;

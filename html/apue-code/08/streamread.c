@@ -100,8 +100,8 @@ main() {
 
 	while (1) {
 		int fd, rval;
-		char buf[BUFSIZ];
-		char claddr[INET6_ADDRSTRLEN];
+		char buf[BUFSIZ] = { 0 };
+		char claddr[INET6_ADDRSTRLEN] = { 0 };
 		struct sockaddr_in6 client;
 		memset(&client, 0, sizeof(client));
 

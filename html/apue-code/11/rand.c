@@ -40,7 +40,7 @@ main(int argc, char **argv) {
 	(void)argv;
 
 	int i;
-	unsigned char data[NUM];
+	unsigned char data[NUM] = { 0 };
 
 	if (RAND_bytes(data, NUM) == 0) {
 		err(EXIT_FAILURE, "Unable to generate random data: %s\n",

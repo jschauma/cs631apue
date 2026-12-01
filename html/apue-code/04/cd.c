@@ -21,6 +21,7 @@
  */
 #include <sys/param.h>
 
+#include <err.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -30,7 +31,7 @@
 
 int
 main(int argc, char **argv) {
-	char buf[MAXPATHLEN];
+	char buf[MAXPATHLEN] = { 0 };
 
 	if (argc != 2) {
 		fprintf(stderr, "%s: need a directory!\n", argv[0]);
@@ -38,11 +39,14 @@ main(int argc, char **argv) {
 	}
 
 	if (chdir(argv[1]) == -1) {
-		fprintf(stderr, "%s: unable to chdir to %s: %s\n", argv[0],
-						argv[1], strerror(errno));
-		return(EXIT_FAILURE);
+		err(EXIT_FAILURE, "Unable to chdir to %s", argv[1]);
+		/* NOTREACHED */
 	}
 
+	if (getcwd(buf, MAXPATHLEN) == NULL) {
+		err(EXIT_FAILURE, "Unable to get current working directory");
+		/* NOTREACHED */
+	}
 	printf("Ok, cwd is now: %s\n", getcwd(buf, MAXPATHLEN));
 
 	exit(EXIT_SUCCESS);

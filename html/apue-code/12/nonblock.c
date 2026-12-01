@@ -35,7 +35,8 @@
 int
 main(int argc, char **argv) {
 	int flags, count, loops, num;
-	char buf[BUFSIZE], *ptr;
+	char buf[BUFSIZE] = { 0 };
+	char *ptr;
 
 	(void)argv;
 

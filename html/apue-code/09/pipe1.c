@@ -41,7 +41,7 @@ int
 main() {
 	int n, r, fd[2];
 	pid_t pid;
-	char line[BUFSIZ];
+	char line[BUFSIZ] = { 0 };
 
 	if (pipe(fd) < 0) {
 		err(EXIT_FAILURE, "pipe");

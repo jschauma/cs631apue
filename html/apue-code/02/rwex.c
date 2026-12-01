@@ -37,9 +37,9 @@
 
 int
 main() {
-	int fd, n;
-	int len;
-	char buf[BUFFSIZE];
+	int fd, n = 0;
+	int len = 0;
+	char buf[BUFFSIZE] = { 0 };
 
 	if ((fd = open(SOURCE, O_RDWR | O_APPEND)) == -1) {
 		fprintf(stderr, "Unable to open '%s': %s\n",

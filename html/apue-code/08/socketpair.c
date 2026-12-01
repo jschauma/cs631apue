@@ -64,7 +64,7 @@
 int
 main() {
 	int sockets[2], child;
-	char buf[BUFSIZ];
+	char buf[BUFSIZ] = { 0 };
 
 	if (socketpair(AF_UNIX, SOCK_STREAM, 0, sockets) < 0) {
 		err(EXIT_FAILURE, "opening stream socket pair");

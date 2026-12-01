@@ -45,9 +45,9 @@
 
 void
 readData(int fd) {
-	int n;
-	char buf[BUFSIZ];
-	bzero(buf, BUFSIZ);
+	int n = 0;
+	char buf[BUFSIZ] = { 0 };
+
 	if ((n = read(fd, buf, BUFSIZ)) == -1) {
 		(void)fprintf(stderr, "Unable to read data from fd %d: %s\n",
 				fd, strerror(errno));

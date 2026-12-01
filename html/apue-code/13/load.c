@@ -28,7 +28,7 @@
 
 int
 main() {
-	double loadavg[INTERVALS];
+	double loadavg[INTERVALS] = { 0 };
 
 	if (getloadavg(loadavg, INTERVALS) == -1) {
 		err(EXIT_FAILURE, "getloadavg");

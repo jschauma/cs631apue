@@ -28,7 +28,7 @@ main() {
 	struct timespec ts;
 	struct tm *tm;
 
-	char buf[ISO8601_LENGTH];
+	char buf[ISO8601_LENGTH] = { 0 };
 
 	if ((t = time(NULL)) < 0) {
 		err(EXIT_FAILURE, "unable to call time()");

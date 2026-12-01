@@ -105,7 +105,7 @@ void
 handleSocket(int s)
 {
 	int fd, rval;
-	char claddr[INET6_ADDRSTRLEN];
+	char claddr[INET6_ADDRSTRLEN] = { 0 };
 	struct sockaddr_in6 client;
 	socklen_t length;
 	const char *rip;
@@ -126,14 +126,14 @@ handleSocket(int s)
 	}
 
 	do {
-		char buf[BUFSIZ];
-		bzero(buf, sizeof(buf));
-		if ((rval = read(fd, buf, BUFSIZ)) < 0)
+		char buf[BUFSIZ] = { 0 };
+		if ((rval = read(fd, buf, BUFSIZ)) < 0) {
 			perror("reading stream message");
-		else if (rval == 0)
+		} else if (rval == 0) {
 			printf("Ending connection from %s.\n", rip);
-		else
+		} else {
 			printf("Client (%s) sent: %s", rip, buf);
+		}
 	} while (rval != 0);
 	(void)close(fd);
 }

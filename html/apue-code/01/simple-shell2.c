@@ -51,9 +51,9 @@ sig_int(int signo) {
 
 int
 main(int argc, char **argv) {
-	char buf[BUFSIZ];
+	char buf[BUFSIZ] = { 0 };
 	pid_t pid;
-	int status;
+	int status = 0;
 
 	/* cast to void to silence compiler warnings */
 	(void)argc;
@@ -79,7 +79,7 @@ main(int argc, char **argv) {
 		}
 
 		/* parent waits */
-		if ((pid=waitpid(pid, &status, 0)) < 0) {
+		if ((pid = waitpid(pid, &status, 0)) < 0) {
 			fprintf(stderr, "shell: waitpid error: %s\n",
 					strerror(errno));
 		}

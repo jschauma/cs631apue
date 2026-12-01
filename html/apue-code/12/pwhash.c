@@ -19,6 +19,10 @@
  * random salt.  Repeated invocations will thus
  * produce a different password hash for the same
  * input, but identical hashes for the static salt.
+ *
+ * Note: on macOS, crypt(3) _only_ supports DES and
+ * will silently return DES encrypted data when you
+ * specify a different algorithm.
  */
 #include <openssl/rand.h>
 
@@ -33,7 +37,24 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_SALT_LEN 64
+#define MAX_SALT_LEN       64
+
+#define ARGON_SALT_LEN     16
+#define BF_SALT_LEN        22
+#define DES_SALT_LEN        2
+#define MD5_SALT_LEN        8
+#define SHA1_SALT_LEN       8
+#define SHA2_SALT_LEN      16
+#define SHA512_SALT_LEN    16
+#define YES_SALT_LEN       16
+
+#define ARGON_HASH_STRING  "$argon2id$v=19$m=4096,t=6,p=1$"
+#define BF_HASH_STRING     "$2a$12$"
+#define MD5_HASH_STRING    "$1$"
+#define SHA1_HASH_STRING   "$sha1$64000$"
+#define SHA2_HASH_STRING   "$5$"
+#define SHA512_HASH_STRING "$6$"
+#define YES_HASH_STRING    "$y$j9T$"
 
 const char CHARSET[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 			"abcdefghijklmnopqrstuvwxyz"
@@ -42,7 +63,9 @@ const char CHARSET[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 void
 genSalt(char *salt, int len) {
 	unsigned char bytes[len];
-	if (RAND_bytes(bytes, len) == 0) {
+	(void)memset(bytes, 0, sizeof(bytes));
+
+	if (RAND_bytes(bytes, len) != 1) {
 		err(EXIT_FAILURE, "Unable to generate random data: %s\n",
 				strerror(errno));
 		/* NOTREACHED */
@@ -53,34 +76,50 @@ genSalt(char *salt, int len) {
 	}
 }
 
+void
+printHash(const char *pw, const char *hash_string, const char *name, int slen) {
+	char salt[MAX_SALT_LEN] = { 0 };
+	char *buf, *hash;
+	int len;
+
+	len = strlen(hash_string);
+	(void)snprintf(salt, len+1, "%s", hash_string);
+	buf = salt + len;
+	genSalt(buf, slen);
+	hash = crypt(pw, salt);
+	/* Note: different crypt(3) implementations may return
+	 * different strings to indicate an error.  See the manual
+	 * page, and CVE-2026-123158 in particular. */
+	if (hash == NULL) {
+		hash = "(not supported)";
+	}
+	(void)printf("%-17s: %s\n", name, hash);
+	(void)printf("\n");
+}
+
 int
 main(int argc, char **argv) {
 	char salt[MAX_SALT_LEN] = { 0 };
-	char *buf = salt;
 
 	if (argc != 2) {
 		(void)fprintf(stderr, "Usage: %s string\n", argv[0]);
 		exit(EXIT_FAILURE);
 	}
 
+	(void)printf("DES (static salt): %s\n", crypt(argv[1], "sa"));
+	genSalt(salt, DES_SALT_LEN);
+	(void)printf("DES (random salt): %s\n", crypt(argv[1], salt));
+	(void)printf("\n");
+
 	(void)printf("MD5 (static salt): %s\n", crypt(argv[1], "$1$salt"));
 
-	(void)snprintf(salt, 4, "$1$");
-	buf += 3;
-	genSalt(buf, 8);
-	(void)printf("MD5 (random salt): %s\n", crypt(argv[1], salt));
-
-	memset(salt, 0, MAX_SALT_LEN);
-	(void)snprintf(salt, 8, "$2a$12$");
-	buf = salt + 7;
-	genSalt(buf, 22);
-	(void)printf("Blowfish         : %s\n", crypt(argv[1], salt));
-
-	memset(salt, 0, MAX_SALT_LEN);
-	(void)snprintf(salt, 31, "$argon2id$v=19$m=4096,t=6,p=1$");
-	buf = salt + 30;
-	genSalt(buf, 32);
-	(void)printf("Argon2Id         : %s\n", crypt(argv[1], salt));
+	printHash(argv[1], MD5_HASH_STRING, "MD5 (random salt)", MD5_SALT_LEN);
+	printHash(argv[1], SHA1_HASH_STRING, "SHA1", SHA1_SALT_LEN);
+	printHash(argv[1], SHA2_HASH_STRING, "SHA2", SHA2_SALT_LEN);
+	printHash(argv[1], SHA512_HASH_STRING, "SHA512", SHA512_SALT_LEN);
+	printHash(argv[1], BF_HASH_STRING, "Blowfish/bcrypt", BF_SALT_LEN);
+	printHash(argv[1], ARGON_HASH_STRING, "Argon2Id", ARGON_SALT_LEN);
+	printHash(argv[1], YES_HASH_STRING, "yescrypt", YES_SALT_LEN);
 
 	exit(EXIT_SUCCESS);
 }

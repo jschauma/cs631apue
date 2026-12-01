@@ -147,14 +147,13 @@ main(int argc, char **argv)
 		}
 
 		do {
-			char buf[BUFSIZ];
-			char claddr[INET6_ADDRSTRLEN];
+			char buf[BUFSIZ] = { 0 };
+			char claddr[INET6_ADDRSTRLEN] = { 0 };
 			struct sockaddr_storage addr;
 			socklen_t len;
 			const char *rip;
 			int port;
 
-			bzero(buf, sizeof(buf));
 			if ((rval = read(fd, buf, BUFSIZ)) < 0) {
 				perror("reading stream message");
 				break;

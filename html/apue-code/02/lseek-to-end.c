@@ -44,8 +44,8 @@ printOffset(int fd, int whence) {
 
 int
 main(void) {
-	int fd;
-	int len;
+	int fd = 0;
+	int len = 0;
 
 	if ((fd = open("f", O_RDWR | O_CREAT | O_EXCL, S_IRUSR | S_IWUSR)) == -1) {
 		err(EXIT_FAILURE, "Unable create file 'f'");

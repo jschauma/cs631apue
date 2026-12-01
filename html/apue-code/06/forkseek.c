@@ -31,8 +31,8 @@
 
 void
 readData(int fd) {
-	int n;
-	char buf[NUM];
+	int n = 0;
+	char buf[NUM] = { 0 };
 	off_t offset;
 
 	if ((offset = lseek(fd, 0, SEEK_CUR)) < 0) {

@@ -41,9 +41,9 @@
 
 int
 main(int argc, char **argv) {
-	int n;
-	char buf[BUFSIZ];
-	int flags;
+	int n = 0;
+	char buf[BUFSIZ] = { 0 };
+	int flags = 0;
 
 	/* cast to void to silence compiler warnings */
 	(void)argc;

@@ -30,9 +30,7 @@ int main() {
 	int child;
 	int sock;
 	struct sockaddr_in name;
-	char buf[BUFSIZ];
-
-	memset(&name, 0, sizeof(name));
+	char buf[BUFSIZ] = { 0 };
 
 	if ((sock = socket(PF_INET, SOCK_DGRAM, 0)) < 0) {
 		perror("opening datagram socket");

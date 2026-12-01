@@ -43,9 +43,9 @@ getinput(char *buffer, size_t buflen) {
 
 int
 main(int argc, char **argv) {
-	char buf[BUFSIZ];
+	char buf[BUFSIZ] = { 0 };
 	pid_t pid;
-	int status;
+	int status = 0;
 
 	/* cast to void to silence compiler warnings */
 	(void)argc;

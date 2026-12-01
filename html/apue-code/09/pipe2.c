@@ -39,7 +39,8 @@ main(int argc, char **argv)
 {
 	int n, fd[2];
 	pid_t pid;
-	char line[LINE_LENGTH], *pager, *argv0;
+	char line[LINE_LENGTH] = { 0 };
+	char *pager, *argv0;
 	FILE *fp;
 
 	if (argc != 2) {
